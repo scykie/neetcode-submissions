@@ -1,0 +1,28 @@
+class Solution {
+    /**
+     * @param {number[]} nums
+     * @return {number[][]}
+     */
+    subsets(nums) {
+        const res = [];
+
+        function dfs(i, set = []) {
+            if (i >= nums.length) {
+                res.push([...set]);
+                return 
+            }
+
+            // include
+            set.push(nums[i]);
+            dfs(i + 1, set);
+
+            // exclude
+            set.pop();
+            dfs(i + 1, set);
+        }
+
+        dfs(0);
+
+        return res;
+    }
+}
